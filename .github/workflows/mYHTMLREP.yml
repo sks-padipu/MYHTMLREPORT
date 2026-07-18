@@ -1,0 +1,39 @@
+name: Advanced API tests using Newman & Htmlextra
+
+on: 
+  push:
+  workflow_dispatch:
+jobs:
+  automated-api-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # 1. Provide the Node.js runtime environment required by Newman
+      - name: Setup Node.js Environment
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # 2. Globally install Newman along with the htmlextra reporter engine
+      - name: Install Newman and Htmlextra
+        run: npm install -g newman newman-reporter-htmlextra
+
+      # 3. Create a fresh workspace directory to hold your files
+      - name: Create Reports Directory
+        run: mkdir -p reports
+
+      # 4. Execute the live collection from the Postman Cloud using your API key secret
+      # Note: This uses ://getpostman.com with the api key passed as a query string
+      - name: Run Newman API Tests
+        run: |
+          newman run "https://://getpostman.com/collections/16527715-24c48c29-43de-45f5-bd8c-a48e489b6327?apikey=${{ secrets.POSTMAN_API_KEY }}" -r htmlextra --reporter-htmlextra-export reports/advanced-dashboard.html
+
+      # 5. Upload the advanced dashboard artifact to your GitHub summary page
+      - name: Upload Advanced Htmlextra Report
+        if: always() # Guarantees the dashboard uploads even if your API tests fail
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-htmlextra-report
+          path: reports/advanced-dashboard.html
