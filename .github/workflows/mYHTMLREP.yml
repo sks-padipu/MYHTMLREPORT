@@ -28,7 +28,7 @@ jobs:
       # Note: This uses ://getpostman.com with the api key passed as a query string
       - name: Run Newman API Tests
         run: |
-          newman run "https://://getpostman.com/collections/16527715-24c48c29-43de-45f5-bd8c-a48e489b6327?apikey=${{ secrets.POSTMAN_API_KEY }}" -r htmlextra --reporter-htmlextra-export reports/advanced-dashboard.html
+          newman run "https://api.getpostman.com/collections/16527715-24c48c29-43de-45f5-bd8c-a48e489b6327?apikey=${{ secrets.POSTMAN_API_KEY }}" -r htmlextra --reporter-htmlextra-export reports/advanced-dashboard.html
 
       # 5. Upload the advanced dashboard artifact to your GitHub summary page
       - name: Upload Advanced Htmlextra Report
